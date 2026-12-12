@@ -7,12 +7,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Great+Vibes&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffe4ec,#2a0a16);--card:light-dark(#fff,#3d0f22);--ink:light-dark(#4a0d24,#ffe4ec);--accent:light-dark(#c9184a,#ff4d79);--soft:#ff8fab}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:light-dark(#ffe4ec,#2a0a16);--card:light-dark(#fff,#3d0f22);--ink:light-dark(#4a0d24,#ffe4ec);--accent:light-dark(#c9184a,#ff4d79);--soft:#ff8fab}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100svh;background:radial-gradient(circle at 50% 15%,light-dark(#fff0f4,#4a1028),var(--bg) 70%);color:var(--ink);font:19px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
 #hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-#hearts span{position:absolute;bottom:-40px;color:var(--soft);opacity:.5;animation:up linear infinite}
+#hearts span{position:absolute;bottom:-40px;color:#ff4d79;opacity:.85;text-shadow:0 0 10px rgba(255,77,121,.7);animation:up linear infinite}
 @keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
 main{position:relative;z-index:1;width:min(460px,100%);margin:0 auto;padding:36px 18px 64px;text-align:center}
 .top{font:600 22px/1.2 Caveat,cursive;color:var(--accent);margin:0 0 18px;animation:in 1s ease-out both}
@@ -86,10 +86,10 @@ button:focus-visible{outline:3px solid var(--soft);outline-offset:3px}
   const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}},{threshold:.3});
   document.querySelectorAll('.msg p,.list li').forEach((el,i)=>{el.style.transitionDelay=(i%4)*0.12+'s';io.observe(el)});
   let player=null,ready=false,want=false;
-  window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('player',{videoId:'jhjMOQ8PXXo',playerVars:{start:60,playsinline:1,rel:0},events:{onReady:()=>{ready=true;if(want)player.playVideo()}}})};
+  window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('player',{videoId:'jhjMOQ8PXXo',playerVars:{start:0,playsinline:1,rel:0},events:{onReady:()=>{ready=true;if(want)player.playVideo()}}})};
   const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t);
   const gate=document.getElementById('gate');
-  const open=()=>{gate.classList.add('off');want=true;if(ready){player.seekTo(60,true);player.playVideo()}};
+  const open=()=>{gate.classList.add('off');want=true;if(ready){player.seekTo(0,true);player.playVideo()}};
   gate.addEventListener('click',open);
   gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open()});
 }
